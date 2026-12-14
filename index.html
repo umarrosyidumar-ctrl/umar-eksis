@@ -1053,8 +1053,8 @@ textarea {
 // Konfigurasi Supabase. Publishable/anon key memang digunakan di sisi browser;
 // keamanan akses tetap harus diatur melalui Row Level Security (RLS) di Supabase.
 const SUPABASE_CONFIG = {
-  url: "https://gexirwvmlpsobfxjshwj.supabase.co",
-  anonKey: "sb_publishable_HmzKaRWP-82MhACjrsx5Tw_rmcpkusB",
+  url: "https://hjdcsbaqorrnvjtsdgtu.supabase.co",
+  anonKey: "sb_publishable_bIjNOZecd4huBKqAc56akQ_vO9L-ixH",
 };
 
 const isSupabaseConfigured = () =>
@@ -1202,7 +1202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (supabaseClient) {
       try {
         const { data, error } = await supabaseClient
-          .from("messages")
+          .from("messages_public")
           .select("id, name, email, message, created_at")
           .order("id", { ascending: false })
           .limit(5);
@@ -1283,7 +1283,7 @@ document.addEventListener("DOMContentLoaded", () => {
       await loadMessages();
     } catch (error) {
       console.error("Error pengiriman pesan:", error);
-      showAlert("Gagal mengirim pesan ke database. Periksa koneksi dan pengaturan Supabase, lalu coba lagi.", "error");
+      showAlert("Gagal: " + error.message, "error");
     } finally {
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Kirim Pesan"; }
     }
